@@ -62,6 +62,34 @@ input:focus{outline:2px solid var(--atl);border-color:transparent}
 .vazio{color:var(--mut);font-size:14px;padding:6px 0}
 .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
 .note{margin-top:16px;font-size:12px;color:var(--mut)}
+/* loja */
+.lj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lj .it{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column}
+.lj .ft{background:#fff;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;margin-bottom:8px}
+.lj .ft img{max-width:100%;max-height:100%;-webkit-user-drag:none;user-select:none}
+.lj .nm{font-size:13px;line-height:1.3;margin-bottom:4px}
+.lj .pc{font:700 16px Georgia,serif;color:var(--prata)}
+.lj .tag{display:inline-block;align-self:center;margin-top:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pos);border:1px solid var(--pos);border-radius:999px;padding:2px 9px}
+.lj .it.pago{border-color:var(--pos)}
+.lj .btn{width:100%;margin-top:8px;padding:9px 12px;font-size:13px}
+.lj .adm{display:grid;gap:6px;margin-top:6px}
+.lj .adm .btn{margin-top:0}
+.lj .ft img{pointer-events:none}
+#lojaCard.oculta .lj{visibility:hidden}
+#lojaCard,#lojaCard *{-webkit-touch-callout:none}
+@media print{#lojaCard{display:none!important}}
+.novo{border:1px dashed var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.novo h3{font:600 14px system-ui,sans-serif;color:var(--mut);margin-bottom:4px}
+select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px system-ui,sans-serif}
+textarea{resize:vertical}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,20,20,.72);display:grid;place-items:center;padding:16px;overflow:auto}
+.ov[hidden]{display:none}
+.sheet{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.sheet h3{font-size:20px;margin-bottom:4px}
+.sheet .btn{width:100%;margin-top:12px}
+.sheet .info{font-size:14px;color:var(--mut);margin-top:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--atl);color:var(--ink);padding:12px 20px;border-radius:999px;font-size:14px;max-width:90vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#toast[hidden]{display:none}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -91,7 +119,7 @@ input:focus{outline:2px solid var(--atl);border-color:transparent}
 <section id="painel"><div class="wrap">
   <div class="hello">
     <div class="who"><div class="av" id="av">K</div><div><h1 id="nome">Olá!</h1><small id="mail"></small></div></div>
-    <a class="btn fill" id="app" href="https://kirchyan-design.github.io/KGM-BANK-2/">Abrir o app completo</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#lojaCard">Loja KGM</a><a class="btn fill" id="app" href="https://kirchyan-design.github.io/KGM-BANK-2/">Abrir o app completo</a></div>
   </div>
   <div class="grid">
     <div class="card">
@@ -102,14 +130,55 @@ input:focus{outline:2px solid var(--atl);border-color:transparent}
     <div class="card"><h2>Cartões</h2><div id="cartoes"></div></div>
     <div class="card" id="empCard" style="display:none"><h2>Conta da empresa</h2><div id="emp"></div></div>
     <div class="card" id="chavesCard"><h2>Chaves Pix</h2><div id="chaves"></div></div>
+    <div class="card full" id="lojaCard"><h2>Loja KGM</h2>
+      <div class="novo" id="lojaNovo" style="display:none">
+        <h3>Cadastrar produto (só @KGM)</h3>
+        <label for="lnNome">Nome</label><input id="lnNome" maxlength="40" placeholder="Ex.: Boné KGM Bank" autocomplete="off">
+        <label for="lnPreco">Preço (R$)</label><input id="lnPreco" inputmode="decimal" placeholder="Ex.: 7.500,00" autocomplete="off">
+        <label for="lnArq">Imagem PNG do produto</label><input id="lnArq" type="file" accept="image/png,image/*">
+        <button class="btn fill" id="lnBtn" type="button" style="margin-top:14px">Cadastrar produto</button>
+        <p class="msg" id="lnMsg"></p>
+      </div>
+      <div class="lj" id="loja"></div>
+      <p class="note" id="lojaNota">Pague com o saldo da conta ou no crédito em até 12x sem juros. O download é liberado na hora e fica guardado na sua Loja, aqui e no app.</p>
+      <div class="cta" style="margin-top:14px"><a class="btn mini" href="https://kirchyan-design.github.io/KGM-BANK-2/">Abrir a Loja no app</a></div>
+    </div>
     <div class="card full"><h2>Extrato</h2>
       <input class="busca" id="q" placeholder="Buscar no extrato" autocomplete="off">
       <div id="mov"></div>
     </div>
   </div>
-  <p class="note">Esta página é somente para consulta. Para enviar Pix, pagar, investir ou mudar dados, use o app completo.</p>
+  <p class="note">Aqui você consulta a conta e usa a Loja KGM. Para enviar Pix, investir ou mudar dados, use o app completo.</p>
 </div></section>
 </main>
+
+<div id="lojaPag" class="ov" hidden><div class="sheet">
+  <h3 id="pgTit">Comprar</h3>
+  <p class="info" id="pgVal"></p>
+  <label for="pgForma">Pagar com</label>
+  <select id="pgForma"><option value="saldo">Saldo da conta (à vista)</option><option value="credito">Cartão de crédito (parcelado)</option></select>
+  <div id="pgCred" hidden>
+    <label for="pgN">Parcelas</label><select id="pgN"></select>
+    <label for="pgFreq">Vencimento das parcelas</label><select id="pgFreq"><option value="semanal">Semanal (a cada 7 dias)</option><option value="diario">Diário (a cada 1 dia)</option></select>
+  </div>
+  <p class="info" id="pgInfo"></p>
+  <p class="info">O pagamento vai por Pix interno para <b>@kgm</b> e o download é liberado em seguida.</p>
+  <button class="btn fill" id="pgOk" type="button">Pagar e liberar download</button>
+  <button class="btn" id="pgNo" type="button">Cancelar</button>
+  <p class="msg" id="pgMsg"></p>
+</div></div>
+<div id="lojaEnvio" class="ov" hidden><div class="sheet">
+  <h3 id="leTit">Enviar presente</h3>
+  <label for="lePara">Para (um ou mais @, separados por vírgula)</label>
+  <input id="lePara" placeholder="ex.: maria, joao.silva" autocomplete="off" autocapitalize="none">
+  <label for="leFrase">Frase (opcional, até 1000 letras)</label>
+  <textarea id="leFrase" rows="4" maxlength="1000" placeholder="Escreva uma mensagem para acompanhar o presente"></textarea>
+  <button class="btn fill" id="leBtn" type="button">Enviar presente</button>
+  <button class="btn" id="leNo" type="button">Fechar</button>
+  <p class="msg" id="leMsg"></p>
+  <p class="info">A pessoa recebe o produto na tela inicial do app e ele fica liberado para download na Loja dela.</p>
+</div></div>
+<div id="toast" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -210,12 +279,245 @@ input:focus{outline:2px solid var(--atl);border-color:transparent}
       r.appendChild(d); r.appendChild(bv); b.appendChild(r);
     });
   }
+  /* ---------- Loja KGM completa: compra (saldo ou crédito 12x), download, presentes e ferramentas do @KGM ---------- */
+  var APPBASE='https://kirchyan-design.github.io/KGM-BANK-2/', LIMITE_CRED=300000000, TETO=999999999999999, DIA=86400000;
+  var BASE=[
+    {id:'camisa-fem',nome:'Camisa KGM Bank feminina',preco:15000,amostra:'loja/camisa-fem.jpg',arq:APPBASE+'loja-camisa-fem.png',arqNome:'loja-camisa-fem.png'},
+    {id:'camisa-masc',nome:'Camisa KGM Bank masculina',preco:15000,amostra:'loja/camisa-masc.jpg',arq:APPBASE+'loja-camisa-masc.png',arqNome:'loja-camisa-masc.png'},
+    {id:'caneta',nome:'Caneta KGM Bank',preco:10000,amostra:'loja/caneta.jpg',arq:APPBASE+'loja-caneta.png',arqNome:'loja-caneta.png'},
+    {id:'xicara',nome:'Xícara KGM Bank',preco:5000,amostra:'loja/xicara.jpg',arq:APPBASE+'loja-xicara.png',arqNome:'loja-xicara.png'}];
+  var lojaPrecos={}, lojaExtras=[], unsubLP=null, unsubLX=null, ocupado=false, pagProd=null, envioId=null, lnArquivo=null, nitidas={}, fazendo={};
+  var ID_SITE=(function(){ try{ var v=localStorage.getItem('kgm_site_ap'); if(!v){ v='site'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('kgm_site_ap',v); } return v; }catch(e){ return 'site'+Math.random().toString(36).slice(2); } })();
+  var arred2=function(n){ return Math.round(n*100)/100; };
+  var ehKgm=function(){ return nomeUsuario().toLowerCase()==='kgm'; };
+  var imgOk=function(u){ return /^(loja\/|data:image\/|https:\/\/kirchyan-design\.github\.io\/KGM-BANK-2\/)/.test(u||''); };
+  function toast(t){ var b=$('toast'); b.textContent=t; b.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(function(){ b.hidden=true; },3800); }
+  function parseMoney(t){ t=String(t||'').replace(/R\$|\s/g,''); if(!t) return {ok:false}; if(t.indexOf(',')>=0) t=t.replace(/\./g,'').replace(',','.'); var v=Number(t); return {ok:isFinite(v)&&v>=0,v:v}; }
+  function todos(){ return BASE.map(function(p){ var q=Object.assign({},p); q.base=p.preco; if(lojaPrecos[p.id]!==undefined) q.preco=lojaPrecos[p.id]; return q; }).concat(lojaExtras); }
+  function achar(id){ return todos().filter(function(p){ return p.id===id; })[0]; }
+  function pago(p){ return ehKgm()||((dados&&dados.loja)||[]).indexOf(p.id)>=0; }
+  function usadoCredito(d){ return arred2(((d&&d.compras)||[]).reduce(function(t,c){ return t+(c.parcelas||[]).filter(function(x){return !x.paga}).reduce(function(a,x){return a+x.valor},0); },0)); }
+  function limiteCredito(){ return ilimitado()?TETO:LIMITE_CRED; }
+  // amostra nítida com marca d'água, refeita a partir do PNG do produto cadastrado (igual ao app)
+  function amostraDe(p){
+    if(!p.custom) return p.amostra;
+    var k=p.id+'|'+String(p.arq||'').length; if(nitidas[k]) return nitidas[k];
+    if(!fazendo[k] && /^data:image\//.test(p.arq||'')){
+      fazendo[k]=1; var im=new Image();
+      im.onload=function(){ try{
+        var w=Math.min(1,600/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*w)); c.height=Math.max(1,Math.round(im.height*w));
+        var g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+        g.save(); g.translate(c.width/2,c.height/2); g.rotate(-Math.PI/6); g.fillStyle='rgba(0,0,0,.35)'; g.font='bold '+Math.round(c.width/7)+'px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('AMOSTRA KGM',0,0); g.restore();
+        nitidas[k]=c.toDataURL('image/jpeg',0.85); desenhaLoja();
+      }catch(e){} }; im.src=p.arq;
+    }
+    return p.amostra;
+  }
+  function btn(txt,cls,fn){ var b=el('button','btn '+(cls||''),txt); b.type='button'; b.addEventListener('click',fn); return b; }
+  function desenhaLoja(){
+    var b=$('loja'); if(!b) return; b.textContent='';
+    var nv=$('lojaNovo'); if(nv) nv.style.display=ehKgm()?'':'none';
+    todos().forEach(function(p){
+      var ok=pago(p), it=el('div','it'+(ok?' pago':'')), ft=el('div','ft'), im=document.createElement('img');
+      var src=ok?p.arq:amostraDe(p); if(imgOk(src)) im.src=src; im.alt=p.nome; im.draggable=false; ft.appendChild(im);
+      it.appendChild(ft); it.appendChild(el('div','nm',p.nome));
+      if(ok){
+        it.appendChild(el('span','tag','Pago'));
+        it.appendChild(btn('Baixar (PNG)','fill',function(){ baixa(p.id); }));
+        if(ehKgm()){
+          it.appendChild(el('div','pc',brl(p.preco)));
+          var adm=el('div','adm');
+          adm.appendChild(btn('Editar preço','',function(){ editaPreco(p.id); }));
+          if(p.custom) adm.appendChild(btn('Remover da loja','',function(){ remove(p.id); }));
+          adm.appendChild(btn('Enviar como presente','',function(){ abreEnvio(p.id); }));
+          it.appendChild(adm);
+        }
+      } else {
+        it.appendChild(el('div','pc',brl(p.preco)));
+        it.appendChild(el('small','nm','ou até 12x de '+brl(arred2(p.preco/12))+' sem juros'));
+        it.appendChild(btn('Comprar','fill',function(){ compra(p.id); }));
+      }
+      b.appendChild(it);
+    });
+  }
+  /* ----- pagamento ----- */
+  function pagAtualiza(){
+    var p=pagProd; if(!p) return; var cred=$('pgForma').value==='credito'; $('pgCred').hidden=!cred;
+    var n=parseInt($('pgN').value)||1, info=$('pgInfo');
+    if(cred){ var disp=arred2(limiteCredito()-usadoCredito(dados)); info.textContent=n+'x de '+brl(arred2(p.preco/n))+' sem juros ('+($('pgFreq').value==='diario'?'parcelas diárias':'parcelas semanais')+'). Limite disponível: '+(ilimitado()?'ilimitado':brl(disp))+'.'; }
+    else info.textContent='Saldo da conta: '+(ilimitado()?'ilimitado':brl(dados&&dados.saldo))+'.';
+  }
+  function compra(id){
+    var p=achar(id); if(!p||pago(p)||ocupado) return;
+    if(!user) return toast('Entre na sua conta para comprar.');
+    if(!dados) return toast('Abra o app uma vez para sincronizar a conta antes de comprar.');
+    pagProd=p; $('pgTit').textContent=p.nome; $('pgVal').textContent='Valor: '+brl(p.preco); $('pgMsg').textContent='';
+    var sel=$('pgN'); sel.textContent=''; for(var k=1;k<=12;k++) sel.add(new Option(k+'x de '+brl(arred2(p.preco/k))+(k===1?' (à vista no crédito)':' sem juros'),k));
+    $('pgForma').value='saldo'; pagAtualiza(); $('pgOk').disabled=false; $('lojaPag').hidden=false;
+  }
+  function fechaPag(){ $('lojaPag').hidden=true; pagProd=null; }
+  async function paga(){
+    var p=pagProd; if(!p||ocupado) return;
+    var cred=$('pgForma').value==='credito', n=cred?Math.min(12,Math.max(1,parseInt($('pgN').value)||1)):1, freq=$('pgFreq').value==='diario'?'diario':'semanal';
+    var msg=$('pgMsg'); msg.className='msg';
+    if(cred){
+      if(!dados.credito){ msg.textContent='Crie o cartão de crédito no app (aba Cartões) para parcelar.'; return; }
+      if(dados.credito.bloq){ msg.textContent='Cartão bloqueado. Desbloqueie no app para comprar.'; return; }
+      if(p.preco>arred2(limiteCredito()-usadoCredito(dados))){ msg.textContent='Acima do limite disponível.'; return; }
+    } else if(!ilimitado() && p.preco>(dados.saldo||0)){ msg.textContent='Saldo insuficiente.'; return; }
+    ocupado=true; $('pgOk').disabled=true; msg.className='msg ok'; msg.textContent='Conferindo a loja…';
+    try{
+      var k=await fs.collection('chaves').doc('@kgm').get();
+      if(!k.exists||!k.data().uid){ msg.className='msg'; msg.textContent='Loja indisponível no momento. Tente de novo mais tarde.'; return; }
+      var motivo=cred?('Loja KGM: '+p.nome+' · cartão de crédito '+n+'x'):('Loja KGM: '+p.nome);
+      var pixRef=fs.collection('pix').doc(), dref=fs.collection('dados').doc(user.uid);
+      // uma única transação: confere saldo/limite com os dados mais novos, registra o Pix para @KGM e grava a compra na conta (o app enxerga na hora)
+      await fs.runTransaction(async function(tx){
+        var cur=await tx.get(dref); if(!cur.exists) throw new Error('semdados');
+        var cd=cur.data(), d; try{ d=JSON.parse(cd.json); }catch(e){ throw new Error('semdados'); }
+        d.mov=d.mov||[]; d.loja=d.loja||[]; d.compras=d.compras||[];
+        if(d.loja.indexOf(p.id)>=0) throw new Error('ja');
+        if(cred){ if(!d.credito||d.credito.bloq) throw new Error('cartao'); if(p.preco>arred2(limiteCredito()-usadoCredito(d))) throw new Error('limite'); }
+        else if(!ilimitado() && p.preco>(d.saldo||0)) throw new Error('saldo');
+        var agora=Date.now();
+        var comp={id:pixRef.id, tipo:cred?'credito':'enviado', valor:p.preco, motivo:motivo, ts:agora, de_nome:nomeUsuario()?'@'+nomeUsuario():'', de_email:user.email||'', para_nome:'@kgm', para_chave:'@kgm'};
+        d.loja.push(p.id);
+        if(cred){
+          comp.n=n; comp.freq=freq;
+          var per=freq==='diario'?DIA:7*DIA, base=Math.floor(p.preco/n*100)/100, parcelas=[];
+          for(var q=1;q<=n;q++) parcelas.push({k:q,valor:q===n?arred2(p.preco-base*(n-1)):base,venc:agora+q*per,paga:false});
+          d.compras.unshift({id:pixRef.id,desc:'Loja KGM: '+p.nome,total:p.preco,n:n,freq:freq,ts:agora,parcelas:parcelas,comp:comp});
+        } else {
+          if(!ilimitado()) d.saldo=arred2((d.saldo||0)-p.preco);
+          d.mov.unshift({id:'m'+agora.toString(36)+Math.random().toString(36).slice(2,7),ts:agora,desc:'Compra na Loja KGM: '+p.nome,v:-p.preco,data:new Date(agora).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),motivo:motivo,comp:comp});
+        }
+        var j=JSON.stringify(d); if(j.length>990000) throw new Error('grande');
+        var pix={para_uid:k.data().uid,para_chave:'@kgm',de_uid:user.uid,de_email:(user.email||'').toLowerCase(),de_nome:nomeUsuario(),valor:p.preco,motivo:motivo,recebido:false,para_conta:'pessoal',criado:firebase.firestore.FieldValue.serverTimestamp()};
+        if(cred){ pix.forma='credito'; pix.n=n; pix.freq=freq; }
+        tx.set(pixRef,pix);
+        tx.set(dref,{json:j,v:(cd.v||0)+1,aparelho:ID_SITE,atualizado:agora});
+      });
+      fechaPag(); toast('Pagamento feito. Download liberado!');
+    }catch(e){
+      var m=(e&&e.message)||''; msg.className='msg';
+      msg.textContent = m==='ja'?'Você já tem este produto.' : m==='saldo'?'Saldo insuficiente.' : m==='limite'?'Acima do limite disponível.' : m==='cartao'?'Cartão de crédito indisponível ou bloqueado.' : m==='semdados'?'Abra o app uma vez para sincronizar a conta antes de comprar.' : m==='grande'?'Os dados da conta ficaram grandes demais para gravar. Use o app.' : (e&&e.code==='permission-denied')?'Sem permissão no Firestore. Publique o firestore.rules no Firebase.' : 'Não foi possível pagar agora. Confira a internet e tente de novo.';
+    }finally{ ocupado=false; $('pgOk').disabled=false; }
+  }
+  /* ----- download ----- */
+  async function baixa(id){
+    var p=achar(id); if(!p||!pago(p)) return toast('Faça o pagamento para liberar o download.');
+    if(!imgOk(p.arq)) return toast('Arquivo indisponível.');
+    try{
+      toast('Preparando a imagem…');
+      var blob=await (await fetch(p.arq)).blob();
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=p.arqNome||(p.id+'.png'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },10000);
+      toast('Arquivo salvo em Downloads.');
+    }catch(e){ window.open(p.arq,'_blank','noopener'); toast('Abri a imagem em outra aba: segure ou clique com o botão direito para salvar.'); }
+  }
+  /* ----- ferramentas do @KGM ----- */
+  async function editaPreco(id){
+    var p=achar(id); if(!p||!ehKgm()) return;
+    var t=prompt('Novo preço de "'+p.nome+'" (em R$).\nPreço atual: '+brl(p.preco)+(p.custom?'':'\nDigite 0 para voltar ao preço original ('+brl(p.base)+').'), String(p.preco).replace('.',','));
+    if(t===null) return; var m=parseMoney(t); if(!m.ok) return toast('Valor inválido.'); var v=arred2(m.v);
+    try{
+      if(p.custom){ if(v===0) return toast('Para um produto novo, informe o preço desejado.'); await fs.collection('lojaProdutos').doc(id).update({preco:v}); }
+      else if(v===0) await fs.collection('lojaPrecos').doc(id).delete();
+      else await fs.collection('lojaPrecos').doc(id).set({preco:v,de_uid:user.uid,ts:firebase.firestore.FieldValue.serverTimestamp()});
+      toast(v===0?'Preço original restaurado.':'Preço atualizado para '+brl(v)+'.');
+    }catch(e){ toast('Não foi possível salvar o preço. Publique as regras do Firestore.'); }
+  }
+  async function remove(id){
+    var p=achar(id); if(!p||!p.custom||!ehKgm()) return;
+    if(!confirm('Remover "'+p.nome+'" da loja? Quem já comprou continua com o produto na conta, mas ele some da loja.')) return;
+    try{ await fs.collection('lojaProdutos').doc(id).delete(); toast('Produto removido.'); }catch(e){ toast('Não foi possível remover.'); }
+  }
+  function lerImg(file){ return new Promise(function(ok,er){ var u=URL.createObjectURL(file), im=new Image(); im.onload=function(){ URL.revokeObjectURL(u); ok(im); }; im.onerror=function(){ URL.revokeObjectURL(u); er(new Error('imagem')); }; im.src=u; }); }
+  async function preparaImagens(file){ // PNG reduzido (cabe no limite do banco) + amostra com marca d'água
+    var im=await lerImg(file), esc1=Math.min(1,900/Math.max(im.width,im.height)), img='';
+    for(var t=0;t<8;t++){
+      var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*esc1)); c.height=Math.max(1,Math.round(im.height*esc1));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height); img=c.toDataURL('image/png');
+      if(img.length<=800000) break; esc1*=0.75; img='';
+    }
+    if(!img) throw new Error('grande');
+    var am='', w=Math.min(1,560/Math.max(im.width,im.height));
+    for(var t2=0;t2<8&&!am;t2++){
+      var c2=document.createElement('canvas'); c2.width=Math.max(1,Math.round(im.width*w)); c2.height=Math.max(1,Math.round(im.height*w));
+      var g=c2.getContext('2d'); g.imageSmoothingQuality='high'; g.fillStyle='#fff'; g.fillRect(0,0,c2.width,c2.height); g.drawImage(im,0,0,c2.width,c2.height);
+      g.save(); g.translate(c2.width/2,c2.height/2); g.rotate(-Math.PI/6); g.fillStyle='rgba(0,0,0,.35)'; g.font='bold '+Math.round(c2.width/7)+'px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('AMOSTRA KGM',0,0); g.restore();
+      [0.85,0.75,0.65].some(function(q){ var u=c2.toDataURL('image/jpeg',q); if(u.length<=95000){ am=u; return true; } return false; });
+      w*=0.85;
+    }
+    if(!am) throw new Error('grande');
+    return {img:img,amostra:am};
+  }
+  async function cadastra(){
+    var msg=$('lnMsg'); msg.className='msg'; msg.textContent=''; if(!ehKgm()) return;
+    var nome=($('lnNome').value||'').trim().slice(0,40), pr=parseMoney($('lnPreco').value);
+    if(!nome) return msg.textContent='Informe o nome do produto.';
+    if(!pr.ok||!(pr.v>0)) return msg.textContent='Informe um preço maior que zero.';
+    if(!lnArquivo) return msg.textContent='Escolha a imagem PNG do produto.';
+    var b=$('lnBtn'); b.disabled=true; msg.className='msg ok'; msg.textContent='Enviando…';
+    try{
+      var r=await preparaImagens(lnArquivo), id='p-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+      await fs.collection('lojaProdutos').doc(id).set({nome:nome,preco:arred2(pr.v),img:r.img,amostra:r.amostra,de_uid:user.uid,ts:firebase.firestore.FieldValue.serverTimestamp()});
+      $('lnNome').value=''; $('lnPreco').value=''; $('lnArq').value=''; lnArquivo=null; msg.textContent='Produto cadastrado. Ele já aparece na loja de todos.';
+    }catch(e){ msg.className='msg'; msg.textContent = e&&e.message==='grande'?'Imagem muito pesada. Use uma imagem menor.' : e&&e.message==='imagem'?'Não consegui abrir essa imagem. Use um PNG válido.' : 'Não foi possível cadastrar. Publique as regras do Firestore.'; }
+    b.disabled=false;
+  }
+  function abreEnvio(id){ var p=achar(id); if(!p||!ehKgm()) return; envioId=id; $('leTit').textContent='Enviar '+p.nome; $('lePara').value=''; $('leFrase').value=''; $('leMsg').textContent=''; $('lojaEnvio').hidden=false; }
+  function fechaEnvio(){ $('lojaEnvio').hidden=true; envioId=null; }
+  async function enviaPresente(){
+    if(!envioId||!ehKgm()) return; var msg=$('leMsg'); msg.className='msg'; msg.textContent='';
+    var nomes=Array.from(new Set(($('lePara').value||'').split(/[,;\s]+/).map(function(x){return x.replace(/^@/,'').trim();}).filter(Boolean))), frase=($('leFrase').value||'').trim().slice(0,1000);
+    if(!nomes.length) return msg.textContent='Informe o @ de quem vai receber.';
+    if(nomes.length>30) return msg.textContent='No máximo 30 pessoas por envio.';
+    if(nomes.some(function(n){ return !nomeOk(n); })) return msg.textContent='Há um @ inválido (3 a 20 caracteres: letras, números, ponto, _ ou -).';
+    $('leBtn').disabled=true; msg.className='msg ok'; msg.textContent='Enviando…';
+    var ok=[], falha=[];
+    for(var i=0;i<nomes.length;i++){ var n=nomes[i];
+      try{
+        var k=await fs.collection('chaves').doc('@'+n.toLowerCase()).get();
+        if(!k.exists||!k.data().uid){ falha.push('@'+n+' (não encontrado)'); continue; }
+        await fs.collection('presentesKgm').add({para_uid:k.data().uid,para_user:n.toLowerCase(),img:envioId,frase:frase,de_uid:user.uid,visto:false,ts:firebase.firestore.FieldValue.serverTimestamp()});
+        ok.push('@'+n);
+      }catch(e){ falha.push('@'+n+' (erro ao enviar)'); }
+    }
+    $('leBtn').disabled=false; msg.className='msg'+(ok.length&&!falha.length?' ok':'');
+    msg.textContent=(ok.length?'Enviado para '+ok.join(', ')+'. ':'')+(falha.length?'Não enviado: '+falha.join(', ')+'.':'');
+    if(ok.length&&!falha.length){ $('lePara').value=''; $('leFrase').value=''; }
+  }
+  /* ----- dados ao vivo e proteção de captura ----- */
+  function escutaLoja(){
+    if(unsubLP) unsubLP(); if(unsubLX) unsubLX();
+    unsubLP=fs.collection('lojaPrecos').onSnapshot(function(s){ var n={}; s.forEach(function(d){ var v=d.data().preco; if(typeof v==='number'&&v>0) n[d.id]=v; }); lojaPrecos=n; desenhaLoja(); },function(){});
+    unsubLX=fs.collection('lojaProdutos').onSnapshot(function(s){
+      var l=[]; s.forEach(function(d){ var x=d.data(); if(x&&x.nome&&typeof x.preco==='number') l.push({id:d.id,nome:String(x.nome),preco:x.preco,base:x.preco,amostra:x.amostra||x.img||'',arq:x.img||'',arqNome:d.id+'.png',custom:true}); });
+      lojaExtras=l; desenhaLoja();
+    },function(){});
+  }
+  function paraLoja(){ if(unsubLP){unsubLP();unsubLP=null;} if(unsubLX){unsubLX();unsubLX=null;} lojaPrecos={}; lojaExtras=[]; }
+  (function(){
+    var card=function(){ return $('lojaCard'); }, oculta=function(v){ var c=card(); if(c) c.classList.toggle('oculta',!!v); };
+    var visivel=function(){ var c=card(), p=$('painel'); return !!c && !!p && p.style.display!=='none'; };
+    ['contextmenu','dragstart'].forEach(function(ev){ document.addEventListener(ev,function(e){ var c=card(); if(c && e.target && e.target.closest && e.target.closest('#lojaCard') && e.target.tagName==='IMG') e.preventDefault(); }); });
+    document.addEventListener('keydown',function(e){ if(!visivel()) return; var k=(e.key||'').toLowerCase(); if(k==='printscreen'||((e.ctrlKey||e.metaKey)&&k==='p')||(e.metaKey&&e.shiftKey&&['3','4','5'].indexOf(k)>=0)){ oculta(true); try{ navigator.clipboard&&navigator.clipboard.writeText(' '); }catch(x){} setTimeout(function(){ if(!document.hidden) oculta(false); },1500); } },true);
+    document.addEventListener('visibilitychange',function(){ oculta(document.hidden); });
+    window.addEventListener('beforeprint',function(){ oculta(true); }); window.addEventListener('afterprint',function(){ oculta(false); });
+  })();
+  $('pgForma').addEventListener('change',pagAtualiza); $('pgN').addEventListener('change',pagAtualiza); $('pgFreq').addEventListener('change',pagAtualiza);
+  $('pgOk').addEventListener('click',paga); $('pgNo').addEventListener('click',fechaPag);
+  $('lojaPag').addEventListener('click',function(e){ if(e.target===this) fechaPag(); });
+  $('leBtn').addEventListener('click',enviaPresente); $('leNo').addEventListener('click',fechaEnvio);
+  $('lojaEnvio').addEventListener('click',function(e){ if(e.target===this) fechaEnvio(); });
+  $('lnBtn').addEventListener('click',cadastra);
+  $('lnArq').addEventListener('change',function(){ lnArquivo=this.files&&this.files[0]||null; });
   function desenha(){
     var n=nomeUsuario();
     $('nome').textContent = n ? 'Olá, @'+n : 'Olá!';
     $('av').textContent = (n||user.email||'K').charAt(0);
     $('mail').textContent = user.email && !/@contas\.kgmbank\.app$/.test(user.email) ? user.email : '';
-    desenhaSaldo(); desenhaCartoes(); desenhaEmpresa(); desenhaChaves(); desenhaMov();
+    desenhaSaldo(); desenhaCartoes(); desenhaEmpresa(); desenhaChaves(); desenhaMov(); desenhaLoja();
   }
   function escuta(){
     if(unsub){ unsub(); unsub=null; }
@@ -231,8 +533,8 @@ input:focus{outline:2px solid var(--atl);border-color:transparent}
   auth.onAuthStateChanged(function(u){
     user=u;
     $('login').style.display=u?'none':'grid'; $('painel').style.display=u?'block':'none'; $('sair').style.display=u?'':'none';
-    if(u){ $('u').value=''; $('s').value=''; desenha(); escuta(); }
-    else { if(unsub){ unsub(); unsub=null; } dados=null; }
+    if(u){ $('u').value=''; $('s').value=''; desenha(); escuta(); escutaLoja(); if(location.hash==='#lojaCard'||location.hash==='#loja') setTimeout(function(){ var c=$('lojaCard'); if(c) c.scrollIntoView({behavior:'smooth'}); },600); }
+    else { if(unsub){ unsub(); unsub=null; } paraLoja(); dados=null; }
   });
   $('f').addEventListener('submit',entrar);
   $('esq').addEventListener('click',esqueci);
